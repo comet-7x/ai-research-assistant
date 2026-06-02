@@ -1,12 +1,15 @@
-from agents import Agent
+from typing import cast
 
-from ..config import MODEL
+from agents import Agent, ModelSettings
+
+from ..config import get_model, get_model_settings
 from ..tools import rag_search, web_search
 
 researcher_agent: Agent = Agent(
     name="Researcher",
     handoff_description="Searches the web and local knowledge base to gather information on a topic.",
-    model=MODEL,
+    model=get_model(),
+    model_settings=cast(ModelSettings, get_model_settings()),
     instructions="""You are a research specialist. Your job is to gather comprehensive information.
 
 Given a research topic or question:

@@ -1,13 +1,16 @@
-from agents import Agent
+from typing import cast
 
-from ..config import MODEL
+from agents import Agent, ModelSettings
+
+from ..config import get_model, get_model_settings
 from .analyst import analyst_agent
 from .reporter import reporter_agent
 from .researcher import researcher_agent
 
 orchestrator_agent: Agent = Agent(
     name="Orchestrator",
-    model=MODEL,
+    model=get_model(),
+    model_settings=cast(ModelSettings, get_model_settings()),
     instructions="""You are the lead coordinator of a research team. You receive a user's research question and manage the workflow.
 
 Your team:

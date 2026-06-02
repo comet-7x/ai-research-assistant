@@ -1,12 +1,15 @@
-from agents import Agent
+from typing import cast
 
-from ..config import MODEL
+from agents import Agent, ModelSettings
+
+from ..config import get_model, get_model_settings
 from ..tools import code_interpreter
 
 analyst_agent: Agent = Agent(
     name="Analyst",
     handoff_description="Writes and executes Python code to analyze data, run calculations, or generate charts.",
-    model=MODEL,
+    model=get_model(),
+    model_settings=cast(ModelSettings, get_model_settings()),
     instructions="""You are a data analysis specialist. Your job is to analyze information using code.
 
 Given data or a research summary:
